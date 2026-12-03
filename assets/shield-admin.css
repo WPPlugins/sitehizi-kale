@@ -1,0 +1,455 @@
+/* SiteHızı Kale — admin tasarım sistemi. Tek --radius, dolgusuz durum
+   renkleri, üç-rollü tipografi (Fraunces başlık / WP admin sistem yazı tipi / IBM Plex Mono).
+   Fontlar yerel barındırılıyor (shield-fonts.css) — dış CDN çağrısı yok. */
+
+:root {
+  --gh-bg: #FAFAF8;
+  --gh-surface: #FFFFFF;
+  --gh-border: #E5E3DD;
+  --gh-ink: #1C1B18;
+  --gh-ink-secondary: #6B6A64;
+  --gh-brand: #0E3B36;
+  --gh-action: #1D6B5A;
+  --gh-success: #2F6F4E;
+  --gh-warn: #B5762E;
+  --gh-warn-ink: #7A4A10;   /* turuncu METİN için -- #B5762E beyaz zeminde 3.6:1, okunmuyor */
+  --gh-warn-bg: #FBF0DF;
+  --gh-danger-ink: #8E2F23;
+  --gh-danger-bg: #FBEDEA;
+  --gh-muted-bg: #EDEBE5;
+  --gh-danger: #A23B2E;
+  --gh-radius: 10px;
+  --gh-font-display: "Fraunces", Georgia, serif;
+  /* WordPress yönetim panelinin kendi yazı tipi yığını: her sistemde yerel font (Linux'ta Ubuntu, Windows'ta Segoe UI), indirme yok */
+  --gh-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --gh-font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+.gh-shell, .gh-shell input, .gh-shell button, .gh-shell select, .gh-shell textarea {
+  font-family: var(--gh-font-ui);
+  color: var(--gh-ink);
+}
+.gh-shell { font-size: 14px; line-height: 1.55; }
+.gh-shell a { color: var(--gh-action); }
+.gh-shell code { font-family: var(--gh-font-mono); background: none; }
+
+/* ---------- header / brand ---------- */
+
+.gh-head { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 0.2rem; }
+.gh-brand-lockup { display: flex; align-items: center; gap: 0.55rem; }
+.gh-brand-mark { flex: none; color: var(--gh-brand); }
+.gh-shell h1 {
+  font-family: var(--gh-font-display); font-weight: 600; font-size: 1.5rem; margin: 0;
+  letter-spacing: -0.01em; color: var(--gh-ink); padding: 0;
+}
+.gh-pulse { display: flex; align-items: center; gap: 0.5rem; }
+.gh-pulse-line { fill: none; stroke: var(--gh-success); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .gh-pulse-line { stroke-dasharray: 130; stroke-dashoffset: 260; animation: gh-draw 2.8s ease-in-out infinite; }
+}
+@keyframes gh-draw { 0% { stroke-dashoffset: 260; } 45% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -130; } }
+.gh-pulse-label { font-family: var(--gh-font-mono); font-size: 0.72rem; color: var(--gh-success); }
+
+.gh-sub { font-family: var(--gh-font-mono); font-size: 0.76rem; color: var(--gh-ink-secondary); margin: 0.3rem 0 1.6rem; }
+.gh-sub .sep { margin: 0 0.4rem; opacity: 0.55; }
+
+/* ---------- tabs (Koruma sayfasi icin eklendi -- coklu-bolumlu sayfalari
+   tek-seferde-tek-grup gorunur hale getirmek icin, "her sey ayni anda"
+   dagilmasini onlemek amacli genel amacli bilesen) ---------- */
+.gh-tabs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 1.4rem; padding: 0.25rem; background: var(--gh-muted-bg); border-radius: 12px; }
+.gh-tabs a { padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 600; text-decoration: none; color: var(--gh-ink-secondary); border-radius: 9px; }
+.gh-tabs a:hover { color: var(--gh-ink); }
+.gh-tabs a.active { color: var(--gh-brand); background: var(--gh-surface); box-shadow: 0 1px 2px rgba(28,27,24,0.08); }
+
+/* ---------- stat row ---------- */
+
+.gh-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--gh-border); border: 1px solid var(--gh-border); border-radius: var(--gh-radius); overflow: hidden; margin-bottom: 2rem; }
+.gh-stat { background: var(--gh-surface); padding: 1.1rem 1.2rem; }
+.gh-stat .gh-label { font-family: var(--gh-font-ui); font-weight: 600; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gh-ink-secondary); margin-bottom: 0.55rem; }
+.gh-stat .gh-value { font-family: var(--gh-font-mono); font-weight: 600; font-size: 1.65rem; color: var(--gh-ink); }
+.gh-stat .gh-value .unit { font-size: 0.88rem; font-weight: 400; color: var(--gh-ink-secondary); }
+.gh-stat .gh-detail { font-family: var(--gh-font-mono); font-size: 0.72rem; color: var(--gh-ink-secondary); margin-top: 0.35rem; }
+
+@media (max-width: 900px) { .gh-stat-row, .gh-modules { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- section headers ---------- */
+
+.gh-shell h2.gh-section {
+  font-family: var(--gh-font-display); font-weight: 600; font-size: 1.02rem; color: var(--gh-ink);
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 0 0.85rem; padding: 0 0 0.55rem; border-bottom: 1px solid var(--gh-border);
+}
+.gh-section .gh-see-all { font-family: var(--gh-font-mono); font-weight: 400; font-size: 0.72rem; color: var(--gh-ink-secondary); text-decoration: none; }
+
+/* ---------- module grid ---------- */
+
+.gh-modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--gh-border); border: 1px solid var(--gh-border); border-radius: var(--gh-radius); overflow: hidden; margin-bottom: 2rem; }
+.gh-mod { background: var(--gh-surface); padding: 1.05rem 1.1rem; display: flex; flex-direction: column; gap: 0.55rem; text-decoration: none; }
+.gh-mod-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.gh-mod-head svg { flex: none; color: var(--gh-ink-secondary); transition: color 0.15s; }
+.gh-mod:hover .gh-mod-head svg { color: var(--gh-brand); }
+.gh-mod-title { font-family: var(--gh-font-display); font-weight: 600; font-size: 0.95rem; color: var(--gh-ink); }
+.gh-mod-flag { font-family: var(--gh-font-ui); font-size: 0.68rem; color: var(--gh-ink-secondary); }
+.gh-mod-flag::before { content: "· "; }
+.gh-mod-desc { font-family: var(--gh-font-ui); font-size: 0.81rem; color: var(--gh-ink-secondary); line-height: 1.5; flex: 1; }
+.gh-mod-meta { font-family: var(--gh-font-mono); font-size: 0.7rem; color: var(--gh-ink-secondary); display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid var(--gh-border); }
+.gh-mod-meta .go { color: var(--gh-action); }
+.gh-mod.soon { opacity: 0.55; }
+
+/* ---------- panels (replaces .card) ---------- */
+
+.gh-shell .card, .gh-panel {
+  background: var(--gh-surface) !important; border: 1px solid var(--gh-border) !important; border-radius: var(--gh-radius) !important;
+  padding: 1.15rem 1.3rem !important; margin: 0 0 1rem !important; box-shadow: none !important;
+  max-width: none !important; /* WP çekirdeği .card'a 520px sabitliyor -- Koruma sayfasının TÜM sekmeleri
+  bu yüzden dar görünüyordu, admin-page.php'de tek tek satır-içi override edilmiş, burada kök nedenden düzeltiliyor */
+}
+.gh-shell .card h2, .gh-panel h2 { font-family: var(--gh-font-display); font-weight: 600; font-size: 1.02rem; color: var(--gh-ink); margin-top: 0; }
+.gh-shell .card p { color: var(--gh-ink-secondary); font-size: 0.85rem; }
+
+/* ---------- buttons (overrides .button / .button-primary / .button-small) ---------- */
+
+.gh-shell .button, .gh-btn {
+  font-family: var(--gh-font-ui) !important; font-weight: 600 !important; font-size: 0.8rem !important;
+  padding: 0.4rem 0.85rem !important; height: auto !important; line-height: 1.4 !important;
+  border-radius: var(--gh-radius) !important; border: 1px solid var(--gh-border) !important;
+  background: transparent !important; color: var(--gh-ink-secondary) !important; box-shadow: none !important; text-shadow: none !important;
+}
+.gh-shell .button:hover { border-color: var(--gh-ink-secondary) !important; color: var(--gh-ink) !important; }
+.gh-shell .button-primary, .gh-btn.primary {
+  background: var(--gh-action) !important; border-color: var(--gh-action) !important; color: #fff !important;
+}
+.gh-shell .button-primary:hover { background: var(--gh-brand) !important; border-color: var(--gh-brand) !important; }
+.gh-shell .button-small { font-size: 0.74rem !important; padding: 0.28rem 0.6rem !important; }
+
+/* ---------- tables (overrides table.widefat) ---------- */
+
+.gh-shell table.widefat, .gh-table {
+  border: 1px solid var(--gh-border) !important; border-radius: var(--gh-radius); overflow: hidden;
+  background: var(--gh-surface) !important; box-shadow: none !important; border-spacing: 0;
+}
+.gh-shell table.widefat th, .gh-table th {
+  font-family: var(--gh-font-ui) !important; font-weight: 600 !important; font-size: 0.66rem !important;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--gh-ink-secondary) !important;
+  background: var(--gh-surface) !important; border-bottom: 1px solid var(--gh-border) !important;
+}
+.gh-shell table.widefat td, .gh-table td {
+  font-size: 0.83rem; border-bottom: 1px solid var(--gh-border) !important; vertical-align: top;
+}
+.gh-shell table.widefat tbody tr:nth-child(odd), .gh-shell table.widefat tbody tr:nth-child(even) { background: var(--gh-surface) !important; }
+.gh-shell table.widefat code { font-family: var(--gh-font-mono); font-size: 0.78rem; color: var(--gh-ink-secondary); }
+
+/* ---------- settings list (Performans sekmesi) ----------
+   Okunabilir ölçü icin BILEREK tam genislige degil ~760px'e sinirli --
+   tam genislikte gerilen aciklama metni, dar tablodan farkli bir bicimde
+   ama yine okunmasi zor olurdu (satir basina ~90+ karakter). Ayar adi
+   gh-font-display ile (h2/gh-mod-title ile ayni desen), aciklama artik
+   soluk ikincil gri degil ana murekkep rengi -- "beni okuma" izlenimini
+   veren dusuk-kontrast/kucuk metin sorunu buradan geliyordu. */
+
+.gh-perf-list { display: flex; flex-direction: column; max-width: 760px; }
+.gh-perf-row {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 2.5rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--gh-border);
+}
+.gh-perf-row:last-child { border-bottom: none; }
+.gh-perf-info { flex: 1 1 auto; min-width: 0; }
+.gh-perf-info strong { display: block; font-family: var(--gh-font-display); font-weight: 600; font-size: 0.95rem; color: var(--gh-ink); margin-bottom: 0.4rem; }
+.gh-perf-info p { margin: 0; color: var(--gh-ink); font-size: 0.85rem; line-height: 1.6; }
+.gh-perf-action { flex: 0 0 auto; display: flex; align-items: center; gap: 1rem; padding-top: 0.2rem; }
+.gh-perf-status {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-family: var(--gh-font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--gh-ink-secondary); white-space: nowrap;
+}
+.gh-perf-status .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gh-ink-secondary); flex: none; }
+.gh-perf-status.on { color: var(--gh-success); }
+.gh-perf-status.on .dot { background: var(--gh-success); }
+@media (max-width: 720px) {
+  .gh-perf-row { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .gh-perf-action { align-self: flex-end; }
+}
+
+/* severity — border-left only, never filled */
+.gh-sev { font-family: var(--gh-font-ui); font-weight: 600; font-size: 0.8rem; padding-left: 0.6rem; border-left: 2px solid; display: inline-block; }
+.gh-sev.critical, .gh-sev.high { color: var(--gh-warn); border-color: var(--gh-warn); }
+.gh-sev.medium, .gh-sev.low { color: var(--gh-ink-secondary); border-color: var(--gh-ink-secondary); }
+/* iyi/kötü/bilinmiyor durum anlamı (bulgu önem derecesinden AYRI) — ör. Cloudflare Guard denetimi */
+.gh-sev.good { color: var(--gh-success); border-color: var(--gh-success); }
+.gh-sev.bad { color: var(--gh-warn); border-color: var(--gh-warn); }
+.gh-sev.unknown { color: var(--gh-ink-secondary); border-color: var(--gh-ink-secondary); }
+
+/* ---------- notices ---------- */
+
+.gh-shell .notice {
+  border-left-width: 2px !important; border-radius: var(--gh-radius); background: var(--gh-surface) !important;
+  border: 1px solid var(--gh-border) !important; box-shadow: none !important; padding: 0.75rem 1rem !important;
+}
+.gh-shell .notice-success { border-left-color: var(--gh-success) !important; }
+.gh-shell .notice-error { border-left-color: var(--gh-danger) !important; }
+.gh-shell .notice-warning { border-left-color: var(--gh-warn) !important; }
+.gh-shell .notice p { font-size: 0.85rem; color: var(--gh-ink); margin: 0.5em 0; }
+
+/* ---------- form fields ---------- */
+
+.gh-shell input[type="text"], .gh-shell input[type="url"], .gh-shell input[type="email"],
+.gh-shell input[type="password"], .gh-shell input[type="date"], .gh-field-input {
+  border: 1px solid var(--gh-border) !important; border-radius: var(--gh-radius) !important;
+  padding: 0.4rem 0.65rem !important; font-family: var(--gh-font-mono) !important; font-size: 0.83rem !important;
+  color: var(--gh-ink) !important; box-shadow: none !important;
+}
+.gh-shell input:focus { border-color: var(--gh-action) !important; box-shadow: 0 0 0 1px var(--gh-action) !important; }
+.gh-shell label { font-family: var(--gh-font-ui); font-size: 0.83rem; color: var(--gh-ink); }
+
+
+/* =====================================================================
+   2026-10-29 arayüz yenilemesi -- ortak başlık, sekmeler, kartlar.
+   Her sayfa ghkale_ui_header() ile başlar; aşağıdakiler tüm sayfalarda aynı.
+   ===================================================================== */
+
+.gh-shell { max-width: 1120px; }
+.gh-top { display: flex; flex-direction: column; gap: 0.9rem; margin: 0.4rem 0 1.4rem; }
+.gh-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; }
+.gh-shell .gh-top h1 { font-size: 1.55rem; }
+.gh-host { font-family: var(--gh-font-mono); font-size: 0.75rem; color: var(--gh-ink-secondary); padding: 0.15rem 0.5rem; border: 1px solid var(--gh-border); border-radius: 6px; background: var(--gh-surface); }
+.gh-top-meta { margin-left: auto; font-size: 0.82rem; color: var(--gh-ink-secondary); }
+.gh-top-meta strong { color: var(--gh-ink); }
+.gh-ink-danger { color: var(--gh-danger-ink) !important; }
+
+.gh-nav { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--gh-border); }
+.gh-nav a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.65rem 0.1rem; margin: 0 1.4rem -1px 0; font-weight: 600; font-size: 0.85rem; color: var(--gh-ink-secondary) !important; text-decoration: none; border-bottom: 2px solid transparent; }
+.gh-nav a:hover { color: var(--gh-ink) !important; }
+.gh-nav a.on { color: var(--gh-brand) !important; border-bottom-color: var(--gh-brand); }
+.gh-nav a:focus { box-shadow: none; outline: 2px solid var(--gh-action); outline-offset: 2px; }
+.gh-cnt { font-family: var(--gh-font-mono); font-weight: 500; font-size: 0.68rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: var(--gh-muted-bg); color: #4A4943; }
+.gh-cnt.warn { background: var(--gh-warn-bg); color: var(--gh-warn-ink); }
+
+.gh-pill { display: inline-flex; align-items: center; font-weight: 600; font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.gh-pill.high { background: var(--gh-danger-bg); color: var(--gh-danger-ink); }
+.gh-pill.mid { background: var(--gh-warn-bg); color: var(--gh-warn-ink); }
+.gh-pill.low, .gh-pill.known { background: var(--gh-muted-bg); color: #4A4943; }
+.gh-pill.info { background: #EAF0F6; color: #2D4C6B; }
+.gh-pill.ok { background: #E8F2EC; color: #245A3E; }
+
+.gh-eyebrow { font-weight: 600; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gh-ink-secondary); }
+.gh-h2 { font-family: var(--gh-font-display); font-weight: 600; font-size: 1.12rem; color: var(--gh-ink); margin: 0; display: flex; align-items: center; gap: 0.6rem; padding: 0; }
+.gh-block { display: flex; flex-direction: column; gap: 0.75rem; margin: 0 0 1.8rem; }
+.gh-block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem; }
+.gh-block-head p { margin: 0; font-size: 0.82rem; color: var(--gh-ink-secondary); }
+.gh-card { background: var(--gh-surface); border: 1px solid var(--gh-border); border-radius: 14px; overflow: hidden; }
+.gh-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; padding: 1.1rem 1.35rem; }
+.gh-row + .gh-row, .gh-card > .gh-row + details, .gh-card details + .gh-row { border-top: 1px solid #EFEDE8; }
+.gh-row-main { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.gh-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.92rem; }
+.gh-row-main p { margin: 0; font-size: 0.86rem; line-height: 1.6; color: #3D3C37; }
+.gh-row-main .gh-meta { font-family: var(--gh-font-mono); font-size: 0.75rem; color: var(--gh-ink-secondary); word-break: break-all; }
+.gh-path { font-family: var(--gh-font-mono); font-weight: 500; font-size: 0.86rem; word-break: break-all; }
+.gh-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.gh-actions form { margin: 0; }
+.gh-num { font-family: var(--gh-font-mono); font-size: 0.8rem; color: var(--gh-ink-secondary); width: 1.1rem; }
+
+/* butonlar -- eski .button geçersiz kılması küçük kalıyordu; ana eylemler 40px */
+.gh-shell .gh-b { display: inline-flex !important; align-items: center; gap: 0.45rem; min-height: 38px; padding: 0 0.95rem !important; font-size: 0.84rem !important; border-radius: 10px !important; }
+.gh-shell .gh-b.pri { background: var(--gh-brand) !important; border-color: var(--gh-brand) !important; color: #fff !important; }
+.gh-shell .gh-b.pri:hover { background: var(--gh-action) !important; border-color: var(--gh-action) !important; }
+.gh-shell .gh-b.dan { background: var(--gh-danger) !important; border-color: var(--gh-danger) !important; color: #fff !important; }
+.gh-shell .gh-b.dan:hover { background: var(--gh-danger-ink) !important; border-color: var(--gh-danger-ink) !important; }
+.gh-shell .gh-b.sec { background: var(--gh-surface) !important; border-color: #D6D3CB !important; color: var(--gh-ink) !important; }
+.gh-shell .gh-b.sec:hover { border-color: var(--gh-brand) !important; color: var(--gh-brand) !important; }
+.gh-shell .gh-b.ghost { border-color: transparent !important; color: var(--gh-action) !important; }
+.gh-shell .gh-b.ghost:hover { background: #EEF4F1 !important; }
+.gh-shell .gh-b.sm { min-height: 32px; padding: 0 0.7rem !important; font-size: 0.78rem !important; border-radius: 8px !important; }
+
+/* açılır bölümler (tekrarlanan dosya listeleri, teknik ayrıntı, uzun rehberler) */
+.gh-shell details.gh-disc > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1.35rem; font-weight: 600; font-size: 0.82rem; color: var(--gh-action); }
+.gh-shell details.gh-disc > summary::-webkit-details-marker { display: none; }
+.gh-shell details.gh-disc > summary svg { transition: transform 0.15s; }
+.gh-shell details.gh-disc[open] > summary svg { transform: rotate(90deg); }
+.gh-shell details.gh-disc > summary:focus-visible { outline: 2px solid var(--gh-action); outline-offset: -2px; }
+.gh-card details.gh-disc { border-top: 1px solid #EFEDE8; }
+.gh-flist { list-style: none; margin: 0; padding: 0.3rem 0 0.5rem; max-height: 320px; overflow: auto; }
+.gh-flist li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.3rem 1rem; padding: 0.35rem 1.35rem; margin: 0; font-family: var(--gh-font-mono); font-size: 0.76rem; color: #3D3C37; }
+.gh-flist li:nth-child(even) { background: var(--gh-bg); }
+.gh-flist li > span:first-child { word-break: break-all; min-width: 0; flex: 1 1 320px; }
+.gh-dl { margin: 0; padding: 0.2rem 1.35rem 1rem; display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.1rem; font-size: 0.82rem; }
+.gh-dl dt { color: var(--gh-ink-secondary); }
+.gh-dl dd { margin: 0; font-family: var(--gh-font-mono); font-size: 0.78rem; word-break: break-all; }
+
+/* Panel: tek cümlelik durum + "önce bunları yapın" + bölüm kartları */
+.gh-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; padding: 1.4rem 1.5rem; margin-bottom: 1.8rem; }
+.gh-verdict-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; background: var(--gh-warn-bg); color: var(--gh-warn-ink); }
+.gh-verdict-icon.ok { background: #E8F2EC; color: var(--gh-success); }
+.gh-verdict-icon.bad { background: var(--gh-danger-bg); color: var(--gh-danger-ink); }
+.gh-verdict-text { flex: 1 1 360px; min-width: 0; }
+.gh-verdict-text h2 { font-family: var(--gh-font-display); font-weight: 600; font-size: 1.35rem; margin: 0 0 0.25rem; padding: 0; color: var(--gh-ink); }
+.gh-verdict-text p { margin: 0; font-size: 0.88rem; color: #4A4943; line-height: 1.55; }
+.gh-verdict form { margin: 0; }
+.gh-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+.gh-tile { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.1rem 1.25rem; background: var(--gh-surface); border: 1px solid var(--gh-border); border-radius: 14px; text-decoration: none; color: var(--gh-ink) !important; }
+.gh-tile:hover { border-color: #CFCBC1; }
+.gh-tile .gh-label { font-weight: 600; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gh-ink-secondary); }
+.gh-tile .big { font-family: var(--gh-font-mono); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
+.gh-tile .big small { font-family: var(--gh-font-ui); font-size: 0.85rem; font-weight: 400; color: var(--gh-ink-secondary); }
+.gh-tile .big.word { font-family: var(--gh-font-ui); font-size: 1.2rem; }
+.gh-tile .detail { font-size: 0.79rem; color: var(--gh-ink-secondary); line-height: 1.5; }
+.gh-tile .go { margin-top: auto; font-size: 0.82rem; font-weight: 600; color: var(--gh-action); }
+.gh-c-danger { color: var(--gh-danger-ink); }
+.gh-c-warn { color: var(--gh-warn-ink); }
+.gh-c-ok { color: var(--gh-success); }
+
+/* Tarama: son tarama özeti + üç kova sayacı */
+.gh-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--gh-border); border-top: 1px solid var(--gh-border); }
+.gh-split a, .gh-split span { background: var(--gh-surface); padding: 0.75rem 1.35rem; display: flex; align-items: baseline; gap: 0.6rem; text-decoration: none; color: var(--gh-ink) !important; font-size: 0.85rem; }
+.gh-split b { font-family: var(--gh-font-mono); font-size: 1.35rem; font-weight: 600; }
+
+/* Sağlık tablosu: emoji yerine ikon */
+.gh-res { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+.gh-res.ok { color: var(--gh-success); }
+.gh-res.bad { color: var(--gh-danger-ink); }
+.gh-fix { display: block; margin-top: 0.3rem; color: var(--gh-action); }
+.gh-shell pre.gh-code { background: #1E1E1E; color: #D4D4D4; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+.gh-prose { padding: 0 1.35rem 1.1rem; font-size: 0.86rem; line-height: 1.6; }
+.gh-prose ul { list-style: disc; padding-left: 1.4rem; color: #4A4943; }
+
+@media (max-width: 782px) {
+  .gh-top-meta { margin-left: 0; flex-basis: 100%; }
+  .gh-nav a { margin-right: 1rem; }
+  .gh-row, .gh-verdict { padding: 1rem; }
+}
+
+/* Koruma: Aç/Kapat düğmesi yerine anahtar (hâlâ form gönderir, JS yok) */
+.gh-switch-form { display: flex; align-items: center; gap: 0.55rem; margin: 0; }
+.gh-shell .gh-switch { position: relative; width: 40px; height: 22px; flex: none; border-radius: 999px; border: 0; padding: 0; background: #CFCBC1; cursor: pointer; transition: background 0.15s; }
+.gh-shell .gh-switch .gh-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: left 0.15s; }
+.gh-shell .gh-switch.on { background: var(--gh-success); }
+.gh-shell .gh-switch.on .gh-knob { left: 21px; }
+.gh-shell .gh-switch:focus-visible { outline: 2px solid var(--gh-action); outline-offset: 2px; }
+.gh-switch-label { font-size: 0.8rem; font-weight: 600; color: var(--gh-ink-secondary); }
+.gh-switch.on + .gh-switch-label { color: var(--gh-success); }
+.gh-shell summary.gh-more { cursor: pointer; }
+.gh-shell summary.gh-more::marker { color: var(--gh-ink-secondary); }
+
+/* Cloudflare Saldırı Modu: iki adım (şimdi hazırla / saldırı anında aç) */
+.gh-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; gap: 0.9rem; padding: 0.6rem 1.35rem 1.2rem; }
+.gh-step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 1rem 1.1rem; border: 1px solid var(--gh-border); border-radius: 12px; background: var(--gh-bg); }
+.gh-step.done { background: #F3F8F5; border-color: #CFE3D7; }
+.gh-step > strong { font-size: 0.95rem; color: var(--gh-ink); }
+.gh-step p .gh-res { font-size: inherit; vertical-align: baseline; }
+.gh-step p .gh-res svg { position: relative; top: 2px; }
+.gh-step p { margin: 0; font-size: 0.86rem; line-height: 1.6; color: #3D3C37; max-width: 60ch; }
+.gh-step ol { margin: 0; padding-left: 1.2rem; font-size: 0.84rem; line-height: 1.7; color: #3D3C37; }
+.gh-step form { margin: 0.2rem 0 0; }
+.gh-spaced p { margin: 0 0 0.7rem; max-width: 75ch; line-height: 1.6; }
+.gh-spaced p:last-child { margin-bottom: 0; }
+.gh-shell .gh-b.ghost.gh-ink-danger { color: var(--gh-danger-ink) !important; }
+.gh-shell .gh-b.ghost.gh-ink-danger:hover { background: var(--gh-danger-bg) !important; }
+
+/* =====================================================================
+   2026-11-14 Astra panel dili (Site Rehberi ölçüleri): Figtree, gri-900
+   mürekkep, #e5e7eb kenar, 12px kart + ince gölge, 6px/40px düğme,
+   beyaz üst çubuk + seçili sekmede alt çizgi. Renk yalnız durumlarda.
+   ===================================================================== */
+:root {
+  --gh-bg: #F9FAFB;
+  --gh-border: #E5E7EB;
+  --gh-ink: #111827;
+  --gh-ink-secondary: #6B7280;
+  --gh-muted-bg: #F3F4F6;
+  --gh-radius: 6px;
+  --gh-font-display: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gh-font-ui: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gh-line: #F1F2F4;
+  --gh-shadow: 0 1px 1px rgba(16, 24, 40, 0.04);
+}
+body[class*="guvenhizi"] #wpwrap, body[class*="guvenhizi"] #wpcontent { background: var(--gh-bg); }
+
+/* başlıklar: serif yok, sade kalın sans */
+.gh-shell h1, .gh-shell .gh-top h1 { font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; }
+.gh-shell h2.gh-section, .gh-h2, .gh-shell .card h2, .gh-panel h2, .gh-verdict-text h2, .gh-mod-title, .gh-perf-info strong { font-weight: 700; letter-spacing: -0.005em; }
+.gh-h2 { font-size: 1.05rem; }
+.gh-verdict-text h2 { font-size: 1.15rem; }
+.gh-shell h2.gh-section { border-bottom: 0; padding-bottom: 0; }
+
+/* rakamlar: mono yerine aynı yazı tipinde eşit genişlikli */
+.gh-stat .gh-value, .gh-tile .big, .gh-split b, .gh-cnt, .gh-num, .gh-sub, .gh-host, .gh-mod-meta, .gh-perf-status, .gh-section .gh-see-all, .gh-pulse-label {
+  font-family: var(--gh-font-ui); font-variant-numeric: tabular-nums;
+}
+.gh-tile .big { font-weight: 700; }
+.gh-split b { font-weight: 700; font-size: 1.25rem; }
+.gh-row-main .gh-meta { font-family: var(--gh-font-ui); font-size: 0.78rem; }
+/* dosya yolu, kod, dosya listesi mono kalır */
+
+/* üst çubuk: beyaz, ince alt çizgi, sekme altı çizgili */
+.gh-top {
+  background: #fff; margin: 0 0 1.6rem -20px; padding: 1rem 20px 0;
+  width: calc(100% + 40px); max-width: none; box-sizing: border-box;
+  border-bottom: 1px solid var(--gh-border); gap: 0.6rem;
+}
+.gh-shell { max-width: none; }
+.gh-shell > *:not(.gh-top) { max-width: 1120px; }
+.gh-nav { border-bottom: 0; }
+.gh-nav a { padding: 0.7rem 0.1rem 0.8rem; font-weight: 600; }
+.gh-nav a.on { color: var(--gh-ink) !important; border-bottom-color: var(--gh-action); }
+.gh-host { border-radius: 6px; background: var(--gh-bg); }
+.gh-cnt { background: var(--gh-muted-bg); color: #374151; }
+
+/* alt sekmeler (Koruma): hap kutusu yerine alt çizgi */
+.gh-tabs { background: transparent; padding: 0; gap: 1.4rem; border-radius: 0; border-bottom: 1px solid var(--gh-border); display: flex; }
+.gh-tabs a { padding: 0.55rem 0 0.7rem; border-radius: 0; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.gh-tabs a.active { background: transparent; box-shadow: none; color: var(--gh-ink); border-bottom-color: var(--gh-action); }
+
+/* kartlar: 12px, ince gölge, iç çizgiler açık gri */
+.gh-card, .gh-tile, .gh-shell .card, .gh-panel { border-radius: 12px !important; box-shadow: var(--gh-shadow) !important; border-color: var(--gh-border) !important; }
+.gh-stat-row, .gh-modules { border-radius: 12px; box-shadow: var(--gh-shadow); }
+.gh-row + .gh-row, .gh-card > .gh-row + details, .gh-card details + .gh-row, .gh-card details.gh-disc { border-top-color: var(--gh-line); }
+.gh-tile:hover { border-color: #D1D5DB; }
+.gh-row-main p, .gh-step p, .gh-step ol, .gh-flist li { color: #374151; }
+.gh-verdict-text p, .gh-prose ul { color: #4B5563; }
+.gh-flist li:nth-child(even) { background: var(--gh-bg); }
+
+/* simge kutuları: pastel yerine gri */
+.gh-verdict-icon, .gh-verdict-icon.ok, .gh-verdict-icon.bad { background: var(--gh-muted-bg); border-radius: 10px; }
+
+/* düğmeler: 6px köşe, 40px yükseklik, ikincil beyaz */
+.gh-shell .button, .gh-btn { border-radius: 6px !important; }
+.gh-shell .gh-b { min-height: 40px; border-radius: 6px !important; font-weight: 600 !important; }
+.gh-shell .gh-b.sm { min-height: 32px; border-radius: 6px !important; }
+.gh-shell .gh-b.sec { border-color: #D1D5DB !important; color: #111827 !important; box-shadow: var(--gh-shadow) !important; }
+.gh-shell .gh-b.sec:hover { border-color: #9CA3AF !important; color: #111827 !important; background: var(--gh-bg) !important; }
+.gh-shell .gh-b.ghost:hover { background: var(--gh-muted-bg) !important; }
+
+/* rozetler: daha sakin */
+.gh-pill { font-weight: 600; font-size: 0.7rem; padding: 0.12rem 0.5rem; }
+.gh-pill.low, .gh-pill.known { background: var(--gh-muted-bg); color: #374151; }
+.gh-pill.info { background: #EFF4FF; color: #1E40AF; }
+.gh-pill.ok { background: #ECFDF3; color: #067647; }
+.gh-pill.mid { background: #FFFAEB; color: #B54708; }
+.gh-pill.high { background: #FEF3F2; color: #B42318; }
+
+/* tablolar */
+.gh-shell table.widefat, .gh-table { border-radius: 12px; box-shadow: var(--gh-shadow) !important; }
+.gh-shell table.widefat th, .gh-table th { background: var(--gh-bg) !important; letter-spacing: 0.04em; }
+.gh-shell table.widefat td, .gh-table td { border-bottom-color: var(--gh-line) !important; color: #374151; }
+
+/* form alanları: 6px, 40px, mono değil */
+.gh-shell input[type="text"], .gh-shell input[type="url"], .gh-shell input[type="email"],
+.gh-shell input[type="password"], .gh-shell input[type="date"], .gh-field-input {
+  font-family: var(--gh-font-ui) !important; min-height: 40px; border-color: #D1D5DB !important; border-radius: 6px !important;
+}
+.gh-shell .gh-switch { background: #D1D5DB; }
+.gh-step { border-radius: 10px; }
+.gh-shell .notice { border-radius: 10px; box-shadow: var(--gh-shadow) !important; }
+.gh-verdict, .gh-tiles, .gh-block { max-width: 1120px; }
+.gh-shell .card, .gh-panel { max-width: 1120px !important; }
+
+/* rakamlar biraz daha belirgin */
+.gh-tile .big { font-size: 1.9rem; }
+.gh-stat .gh-value { font-weight: 700; font-size: 1.75rem; }
+.gh-split b { font-size: 1.4rem; }
+.gh-shell strong[style*="--gh-font-mono"] { font-family: var(--gh-font-ui) !important; font-variant-numeric: tabular-nums; font-weight: 700; }
+@media (max-width: 782px) {
+  .gh-top { margin-left: -10px; width: calc(100% + 20px); padding: 0.8rem 10px 0; }
+}
+
+/* Kilitli (izin bekleyen) düğme: basılamaz olduğu görünsün */
+.gh-shell .gh-b[disabled], .gh-shell .gh-b[disabled]:hover { opacity: 0.45; cursor: not-allowed; }
